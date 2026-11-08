@@ -181,6 +181,17 @@ namespace Opal.Hierarchy
 
     public virtual void _Submit(Canvas2D canvas) { }
     public virtual void Submit(Canvas2D canvas) { }
+
+
+    public void SetPhysicsProcess(bool value)
+    {
+      Core.Token.SetPhysicsProcess(this, value);
+    }
+
+    public void SetProcess(bool value)
+    {
+      Core.Token.SetProcess(this, value);
+    }
   }
 }
 

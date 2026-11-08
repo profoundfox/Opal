@@ -17,9 +17,9 @@ namespace Opal.Runtime
     /// </para>
     /// </remarks>
     /// <param name="delta">The space between frames.</param>
-
-    
     void _PhysicsProcess(float delta);
+    
+
     /// <summary>
     /// The 'regular' function called every frame with a fixed delta.
     /// </summary>
@@ -30,8 +30,16 @@ namespace Opal.Runtime
     /// <para>
     /// Note that if you plan to create a system of classes working together (with inheritance), use instead <see cref="_PhysicsProcess(float)"/>.
     /// </para>
-    /// </remarks>
+    /// </remars>
     /// <param name="delta">The space between frames.</param>
     void PhysicsProcess(float delta); 
+
+    /// <summary>
+    /// Toggles whether <see cref="PhysicsProcess(float)"/> and <see cref="_PhysicsProcess(float)"/> should be called.
+    /// </summary>
+    /// </remarks>
+    /// Though this *can* be used as a stand in for freezing the game, there will still be remnants from other parts. Though that means it allows for more control.
+    /// </remarks>
+    void SetPhysicsProcess(bool value);
   }
 }

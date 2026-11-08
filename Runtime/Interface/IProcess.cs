@@ -14,7 +14,7 @@ namespace Opal.Runtime
     /// </remarks>
     /// <param name="delta">The space between frames.</param>
     void _Process(float delta);
-    
+
     /// <summary>
     /// The 'regular' function called every frame with a dynamic delta.
     /// </summary>
@@ -28,5 +28,13 @@ namespace Opal.Runtime
     /// </remarks>
     /// <param name="delta">The space between frames.</param>
     void Process(float delta);
+
+    /// <summary>
+    /// Toggles whether <see cref="Process(float)"/> and <see cref="_Process(float)"/> should be called.
+    /// </summary>
+    /// </remarks>
+    /// Though this *can* be used as a stand in for freezing the game, there will still be remnants from other parts. Though that means it allows for more control.
+    /// </remarks>
+    void SetProcess(bool value);
   }
 }

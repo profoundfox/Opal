@@ -79,6 +79,11 @@ namespace Opal.Tools
 
     public bool IsRunning() => isRunning;
     public bool IsComplete() => isComplete;
+
+    public void SetProcess(bool value)
+    {
+      Core.Token.SetProcess(this, value);
+    }
   }
 
 }

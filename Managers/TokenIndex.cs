@@ -19,10 +19,13 @@ namespace Opal.Managers
     private readonly List<Token> tokens = new();
     private readonly Dictionary<string, List<Token>> byName = new();
 
-    private readonly List<Token> iterationBuffer = new();
+    private readonly List<Token> iteration = new();
 
-    private readonly List<Token> pendingAdd = new();
-    private readonly List<Token> pendingRemove = new();
+    private readonly HashSet<Token> skipFromPhysicsIteration = new();
+    private readonly HashSet<Token> skipFromProcessIteration = new();
+
+    private readonly HashSet<Token> pendingAdd = new();
+    private readonly HashSet<Token> pendingRemove = new();
     
     /// <summary>
     /// The manager for <see cref="Opal.Tools.Anchor"/>. Has methods for interacting with the current one. 
@@ -115,6 +118,7 @@ namespace Opal.Managers
     {
       if (pendingAdd.Count == 0 && pendingRemove.Count == 0)
         return;
+
       var toAdd = pendingAdd.ToList();
       pendingAdd.Clear();
 
@@ -206,21 +210,30 @@ namespace Opal.Managers
       pendingRemove.Clear();
     }
 
+    public Token SetProcess(Token token, bool value)
+    {
+      if (value == true && !skipFromProcessIteration.Contains(token))
+        skipFromProcessIteration.Add(token);
+      else
+        skipFromProcessIteration.Remove(token);
+
+      return token;
+    }
 
     public override void _Process(TimeSpan delta)
     {
       Flush();
 
-      iterationBuffer.Clear();
-      iterationBuffer.AddRange(tokens);
+      iteration.Clear();
+      iteration.AddRange(tokens);
 
       float dt = (float)delta.TotalSeconds;
 
-      for (int i = 0; i < iterationBuffer.Count; i++)
+      for (int i = 0; i < iteration.Count; i++)
       {
-        var inst = iterationBuffer[i];
+        var inst = iteration[i];
 
-        if (inst is IProcess processor && !pendingRemove.Contains(inst))
+        if (inst is IProcess processor && !pendingRemove.Contains(inst) && !skipFromProcessIteration.Contains(inst))
         {
           processor._Process(dt);
           processor.Process(dt);
@@ -233,31 +246,41 @@ namespace Opal.Managers
         }
       }
 
-      iterationBuffer.Clear();
+      iteration.Clear();
       Flush();
+    }
+
+    public Token SetPhysicsProcess(Token token, bool value)
+    {
+      if (value == true && !skipFromPhysicsIteration.Contains(token))
+        skipFromPhysicsIteration.Add(token);
+      else
+        skipFromPhysicsIteration.Remove(token);
+
+      return token;
     }
 
     public override void _PhysicsProcess(TimeSpan delta)
     {
       Flush();
 
-      iterationBuffer.Clear();
-      iterationBuffer.AddRange(tokens);
+      iteration.Clear();
+      iteration.AddRange(tokens);
 
       float dt = (float)delta.TotalSeconds;
 
-      for (int i = 0; i < iterationBuffer.Count; i++)
+      for (int i = 0; i < iteration.Count; i++)
       {
-        var inst = iterationBuffer[i];
+        var inst = iteration[i];
 
-        if (inst is IPhysicsProcess physics && !pendingRemove.Contains(inst))
+        if (inst is IPhysicsProcess physics && !pendingRemove.Contains(inst) && !skipFromPhysicsIteration.Contains(inst))
         {
           physics._PhysicsProcess((float)delta.TotalSeconds);
           physics.PhysicsProcess((float)delta.TotalSeconds);
         }
       }
 
-      iterationBuffer.Clear();
+      iteration.Clear();
       Flush();
     }
 
