@@ -25,8 +25,6 @@ namespace Opal.Managers
     }
 
     private List<IDrawCall> _calls = new();
-    private List<IDrawCall> _unLitCalls = new();
-    private List<IDrawCall> _lightCalls = new();
 
     private List<RenderBucket> _bucketPool = new();
     private List<RenderBucket> _activeBuckets = new();
@@ -44,15 +42,6 @@ namespace Opal.Managers
     internal Effect? PostProcessingShader { get; set; }
 
     public RenderTarget2D? RenderTarget { get; internal set; }
-    public RenderTarget2D? LightRenderTarget { get; internal set; }
-
-    public static readonly BlendState MultiplicativeBlendState = new BlendState
-    {
-      ColorSourceBlend = Blend.Zero,
-      ColorDestinationBlend = Blend.SourceColor,
-      AlphaSourceBlend = Blend.Zero,
-      AlphaDestinationBlend = Blend.SourceAlpha
-    };
 
     public void Initialize()
     {
@@ -75,19 +64,8 @@ namespace Opal.Managers
       }
 
       RenderTarget?.Dispose();
-      LightRenderTarget?.Dispose();
 
       RenderTarget = new RenderTarget2D(
-          Core.Instance.GraphicsDevice,
-          RenderSize.Width,
-          RenderSize.Height,
-          false,
-          SurfaceFormat.Color,
-          DepthFormat.None,
-          0,
-          RenderTargetUsage.PreserveContents);
-
-      LightRenderTarget = new RenderTarget2D(
           Core.Instance.GraphicsDevice,
           RenderSize.Width,
           RenderSize.Height,
@@ -108,41 +86,16 @@ namespace Opal.Managers
       _calls.Add(call);
     }
 
-    public void SubmitLight(IDrawCall call)
-    {
-      if (call == null) throw new ArgumentNullException(nameof(call));
-      _lightCalls.Add(call);
-    }
-
-    public void SubmitUnLit(IDrawCall call)
-    {
-      if (call == null) throw new ArgumentNullException(nameof(call));
-      _unLitCalls.Add(call);
-    }
-
     public void Draw(SpriteBatch spriteBatch)
     {
-      if (LightingShader == null) throw new Exception("LightingShader is null.");
+      var graphicsDevice = Core.Instance.GraphicsDevice;
 
-      Core.Instance.GraphicsDevice.SetRenderTarget(RenderTarget);
-      Core.Instance.GraphicsDevice.Clear(CanvasColor);
+      graphicsDevice.SetRenderTarget(RenderTarget);
+      graphicsDevice.Clear(CanvasColor);
       Flush(spriteBatch, _calls);
-
-      Core.Instance.GraphicsDevice.SetRenderTarget(LightRenderTarget);
-      Core.Instance.GraphicsDevice.Clear(AmbientColor);
-      Flush(spriteBatch, _lightCalls);
-
-      Core.Instance.GraphicsDevice.SetRenderTarget(RenderTarget);
-
-      LightingShader.Parameters["MaskTexture"].SetValue(LightRenderTarget);
-      spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointClamp, effect: LightingShader);
-      spriteBatch.Draw(RenderTarget, Vector2.Zero, Color.White);
-      spriteBatch.End();
-
-      Flush(spriteBatch, _unLitCalls);
-
-      Core.Instance.GraphicsDevice.SetRenderTarget(null);
-      Core.Instance.GraphicsDevice.Clear(Color.Black);
+      
+      graphicsDevice.SetRenderTarget(null);
+      graphicsDevice.Clear(Color.Black);
 
       spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp);
       spriteBatch.Draw(RenderTarget, Destination, Color.White);
