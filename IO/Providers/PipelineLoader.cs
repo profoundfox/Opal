@@ -18,10 +18,7 @@ namespace Opal.IO
     private readonly Dictionary<Type, Func<string, object>> _genericLoaders = new();
     private readonly Dictionary<(Type, string), object> _cache = new();
 
-    public PipelineLoader()
-    {
-      Register<MTexture>(p => new MTexture(Load<Texture2D>(p)));
-    }
+    public PipelineLoader() { }
 
     /// <summary>
     /// Registers a loader to the index of generics.

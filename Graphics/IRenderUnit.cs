@@ -9,9 +9,9 @@ using Opal.Params;
 
 namespace Opal.Graphics
 {
-  public interface IDrawCall
+  public interface IRenderUnit
   {
-    CanvasParams Params { get; }
+    RenderUnitParams Params { get; }
 
     public Effect Effect { get; }
 

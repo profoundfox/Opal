@@ -9,7 +9,7 @@ using System;
 
 namespace Opal.Graphics
 {
-  public sealed class TextureDrawCall : Layered, IDrawCall, IPoolable
+  public sealed class TextureRenderUnit : Layered, IRenderUnit, IPoolable
   {
     public int Index { get; set; }
 
@@ -18,7 +18,7 @@ namespace Opal.Graphics
 
     public Effect Effect { get; set; }
 
-    public CanvasParams Params { get; set; } = CanvasParams.Identity;
+    public RenderUnitParams Params { get; set; } = RenderUnitParams.Identity;
 
     public BatchKey Key { get; set; } = BatchKey.Default;
 
@@ -51,11 +51,11 @@ namespace Opal.Graphics
       Texture = null;
       SourceRectangle = null;
       Effect = null;
-      Params = CanvasParams.Identity;
+      Params = RenderUnitParams.Identity;
       Key = BatchKey.Default;
       Depth = 0;
 
-      ObjectPool<TextureDrawCall>.Return(this);
+      ObjectPool<TextureRenderUnit>.Return(this);
     }
   }
 }

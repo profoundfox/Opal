@@ -96,13 +96,13 @@ namespace Opal.Hierarchy
       {
         for (float y = startY; y < endY; y += stepY)
         {
-          TextureDrawCall call = ObjectPool<TextureDrawCall>.Get();
+          TextureRenderUnit call = ObjectPool<TextureRenderUnit>.Get();
           
           call.Texture = Texture;
           call.Effect = Material.Global.Shader;
           call.Depth = Ordering.Global.Depth;
 
-          call.Params = CanvasParams.Identity with
+          call.Params = RenderUnitParams.Identity with
           {
             Position = new Vector2(x, y),
             Color = finalColor,

@@ -11,16 +11,6 @@ namespace Opal.Tools
 {
   public static class GraphicsE
   {
-    public static MTexture ToMTexture(this Texture2D texture)
-    {
-      return new MTexture(texture);
-    }
-
-    public static Texture2D ToTexture(this MTexture texture)
-    {
-      return texture.Texture;
-    }
-
     public static TextureRegion CreateCircle(int radius)
     {
       int diameter = radius * 2;
@@ -45,17 +35,17 @@ namespace Opal.Tools
       return new TextureRegion(texture, 0, 0, diameter, diameter);
     }
 
-    public static TextureDrawCall Line(Vector2 start, Vector2 end, int thickness)
+    public static TextureRenderUnit Line(Vector2 start, Vector2 end, int thickness)
     {
       Vector2 edge = end - start;
 
       float angle = MathF.Atan2(edge.Y, edge.X);
       float length = edge.Length();
 
-      var call = new TextureDrawCall
+      var call = new TextureRenderUnit
       {
         Texture = Core.Resources.Pixel,
-        Params = CanvasParams.Identity with
+        Params = RenderUnitParams.Identity with
         {
           Position = start,
           Rotation = angle,

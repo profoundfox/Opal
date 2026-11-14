@@ -102,11 +102,11 @@ namespace Opal.Hierarchy
 
       foreach (var particle in _particles)
       {
-        var call = ObjectPool<TextureDrawCall>.Get();
+        var call = ObjectPool<TextureRenderUnit>.Get();
 
         call.Texture = particle.Params.Texture;
 
-        call.Params = CanvasParams.Identity with
+        call.Params = RenderUnitParams.Identity with
         {
           Position = particle.Position,
           Color = particle.Color * particle.Opacity,

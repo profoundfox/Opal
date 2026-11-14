@@ -121,7 +121,7 @@ namespace Opal.Hierarchy
       Vector2 pos = Rounded ? Vector2.Floor(worldTilePos) : worldTilePos;
       Vector2 scale = Rounded ? Vector2.Floor(Transform.Global.Scale) : Transform.Global.Scale;
 
-      TileDrawCall call = ObjectPool<TileDrawCall>.Get();
+      TileRenderUnit call = ObjectPool<TileRenderUnit>.Get();
 
       Color finalColor = ColorExtension.Multiply(Material.Global.SelfModulate, Material.Global.Modulate);
 
@@ -134,7 +134,7 @@ namespace Opal.Hierarchy
       call.Effect = Material.Global.Shader;
       call.Depth = Ordering.Global.Depth;
 
-      call.Params = CanvasParams.Identity with
+      call.Params = RenderUnitParams.Identity with
       {
         Position = worldTilePos,
         Color = finalColor,

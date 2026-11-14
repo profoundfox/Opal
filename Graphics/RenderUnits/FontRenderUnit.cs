@@ -8,7 +8,7 @@ using Opal.Tools;
 
 namespace Opal.Graphics
 {
-  public sealed class FontDrawCall : Layered, IDrawCall, IPoolable
+  public sealed class FontRenderUnit : Layered, IRender, IPoolable
   {
     public int Index { get; set; }
 
@@ -17,7 +17,7 @@ namespace Opal.Graphics
 
     public Effect Effect { get; set; }
 
-    public CanvasParams Params { get; set; } = CanvasParams.Identity;
+    public RenderUnitParams Params { get; set; } = RenderUnitParams.Identity;
 
     public BatchKey Key { get; set; } = BatchKey.Default;
 
@@ -44,11 +44,11 @@ namespace Opal.Graphics
       Font = null;
       Text = null;
       Effect = null;
-      Params = CanvasParams.Identity;
+      Params = RenderUnitParams.Identity;
       Key = BatchKey.Default;
       Depth = 0;
 
-      ObjectPool<FontDrawCall>.Return(this);
+      ObjectPool<FontRenderUnit>.Return(this);
     }
 
   }

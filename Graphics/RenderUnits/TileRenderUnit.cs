@@ -6,13 +6,13 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Opal.Graphics
 {
-  public sealed class TileDrawCall : Layered, IDrawCall, IPoolable
+  public sealed class TileItem : Layered, IRenderItem, IPoolable
   {
     public int Index { get; set; }
 
     public Effect Effect { get; set; }
 
-    public CanvasParams Params { get; set; } = CanvasParams.Identity;
+    public RenderUnitParams Params { get; set; } = RenderUnitParams.Identity;
 
     public BatchKey Key { get; set; } = BatchKey.Default;
 
@@ -71,7 +71,7 @@ namespace Opal.Graphics
       Columns = 0;
       Rows = 0;
 
-      ObjectPool<TileDrawCall>.Return(this);
+      ObjectPool<TileItem>.Return(this);
     }
   }
 }

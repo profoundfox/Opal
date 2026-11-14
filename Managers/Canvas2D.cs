@@ -21,10 +21,10 @@ namespace Opal.Managers
       public int Depth;
       public BatchKey Key;
       public Effect? Effect;
-      public List<IDrawCall> Calls = new List<IDrawCall>();
+      public List<IRenderUnit> Calls = new List<IRenderUnit>();
     }
 
-    private List<IDrawCall> _calls = new();
+    private List<IRenderUnit> _calls = new();
 
     private List<RenderBucket> _bucketPool = new();
     private List<RenderBucket> _activeBuckets = new();
@@ -79,7 +79,7 @@ namespace Opal.Managers
       UpdateTransform();
     }
 
-    public void Submit(IDrawCall call)
+    public void Submit(IRenderUnit call)
     {
       if (call == null) throw new ArgumentNullException(nameof(call));
 
@@ -102,7 +102,7 @@ namespace Opal.Managers
       spriteBatch.End();
     }
 
-    public void Flush(SpriteBatch spriteBatch, List<IDrawCall> source)
+    public void Flush(SpriteBatch spriteBatch, List<IRenderUnit> source)
     {
       if (source.Count == 0)
         return;
@@ -185,15 +185,15 @@ namespace Opal.Managers
       int count = list.Count;
       for (int i = 1; i < count; i++)
       {
-        RenderBucket keyItem = list[i];
+        RenderBucket keyRenderUnit = list[i];
         int j = i - 1;
 
-        while (j >= 0 && list[j].Depth > keyItem.Depth)
+        while (j >= 0 && list[j].Depth > keyRenderUnit.Depth)
         {
           list[j + 1] = list[j];
           j--;
         }
-        list[j + 1] = keyItem;
+        list[j + 1] = keyRenderUnit;
       }
     }
 

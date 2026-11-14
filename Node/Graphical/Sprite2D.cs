@@ -85,14 +85,14 @@ namespace Opal.Hierarchy
       Vector2 pos = Rounded ? Vector2.Floor(Transform.Global.Position) : Transform.Global.Position;
       Vector2 scale = Rounded ? Vector2.Floor(Transform.Global.Scale) : Transform.Global.Scale;
 
-      TextureDrawCall call = ObjectPool<TextureDrawCall>.Get();
+      TextureRenderUnit call = ObjectPool<TextureRenderUnit>.Get();
 
       call.Texture = Texture;
       call.SourceRectangle = sourceRect;
       call.Effect = Material.Global.Shader;
       call.Depth = Ordering.Global.Depth;
 
-      call.Params = CanvasParams.Identity with
+      call.Params = RenderUnitParams.Identity with
       {
         Position = pos,
         Color = finalColor,

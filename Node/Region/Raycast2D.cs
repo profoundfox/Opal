@@ -85,9 +85,9 @@ namespace Opal.Hierarchy
       int depth = 99;
       int thickness = 2;
 
-      TextureDrawCall initial = ObjectPool<TextureDrawCall>.Get();
+      TextureRenderUnit initial = ObjectPool<TextureRenderUnit>.Get();
 
-      initial.Params = CanvasParams.Identity with
+      initial.Params = RenderUnitParams.Identity with
       {
         Position = Transform.Global.Position,
         Color = color,

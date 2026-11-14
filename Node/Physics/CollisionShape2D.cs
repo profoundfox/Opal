@@ -66,13 +66,13 @@ namespace Opal.Hierarchy
       else
         color = Color.Blue;
 
-      var call = ObjectPool<TextureDrawCall>.Get();
+      var call = ObjectPool<TextureRenderUnit>.Get();
 
       if (Shape is RectangleShape2D rs)
       {
         call.Texture = Core.Resources.Pixel;
         call.Depth = 99;
-        call.Params = CanvasParams.Identity with
+        call.Params = RenderUnitParams.Identity with
         {
           Scale = new Vector2(rs.Size.Width, rs.Size.Height),
           Color = color * 0.5f,
@@ -88,7 +88,7 @@ namespace Opal.Hierarchy
       {
         call.Texture = GraphicsE.CreateCircle(cs.Radius);
         call.Depth = 99;
-        call.Params = CanvasParams.Identity with
+        call.Params = RenderUnitParams.Identity with
         {
           Color = color * 0.5f,
           Position = Transform.Global.Position - new Vector2(cs.Radius)
