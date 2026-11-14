@@ -6,6 +6,7 @@ using System;
 using Microsoft.Xna.Framework;
 using Opal.Params;
 using Opal.Tools;
+using Opal.Graphics;
 
 namespace Opal.Hierarchy
 {
@@ -33,9 +34,9 @@ namespace Opal.Hierarchy
       base._Process(delta);
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
     }
 
     public override void _ExitTree()

@@ -106,9 +106,9 @@ namespace Opal.Hierarchy
       }
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       if (CurrentAnimation == null || Material.Global.Visible == false)
         return;
@@ -138,7 +138,7 @@ namespace Opal.Hierarchy
       call.Depth = Ordering.Global.Depth;
       call.Effect = Material.Global.Shader;
 
-      Core.Canvas.Submit(call);
+      Core.Batch.Submit(call);
     }
   }
 }

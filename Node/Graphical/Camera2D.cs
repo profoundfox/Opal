@@ -23,8 +23,8 @@ namespace Opal.Hierarchy
     {
       get
       {
-        float width = Core.Canvas.RenderTarget.Width / Zoom.X;
-        float height = Core.Canvas.RenderTarget.Height / Zoom.Y;
+        float width = Core.Batch.ProjectionScaling.Size.Width / Zoom.X;
+        float height = Core.Batch.ProjectionScaling.Size.Height / Zoom.Y;
 
         Vector2 posToUse = Transform.Global.Position;
 
@@ -54,7 +54,7 @@ namespace Opal.Hierarchy
 
       Vector2 topLeft = Vector2.Transform(Vector2.Zero, inverse);
       Vector2 bottomRight = Vector2.Transform(
-          new Vector2(Core.Canvas.RenderTarget.Width, Core.Canvas.RenderTarget.Height),
+          new Vector2(Core.Batch.ProjectionScaling.Size.Width, Core.Batch.ProjectionScaling.Size.Height),
           inverse
       );
 
@@ -70,13 +70,13 @@ namespace Opal.Hierarchy
 
     /// <summary>
     /// Returns the camera transform matrix for spritebatch.
-    /// Centers the camera so <see cref="Node2D.Position"/> maps to the center of the canvas.
+    /// Centers the camera so <see cref="Node2D.Position"/> maps to the center of the layer.
     /// </summary>
     public Matrix GetTransform(bool useOffset = true)
     {
-      Vector2 canvasCenter = new(
-          Core.Canvas.RenderTarget.Width * 0.5f,
-          Core.Canvas.RenderTarget.Height * 0.5f
+      Vector2 layerCenter = new(
+          Core.Batch.ProjectionScaling.Size.Width * 0.5f,
+          Core.Batch.ProjectionScaling.Size.Height * 0.5f
       );
 
       Vector2 cameraPosition = Transform.Global.Position;
@@ -88,7 +88,7 @@ namespace Opal.Hierarchy
           Matrix.CreateTranslation(new Vector3(-cameraPosition, 0f))
           * Matrix.CreateRotationZ(Transform.Global.Rotation)
           * Matrix.CreateScale(Zoom.X, Zoom.Y, 1f)
-          * Matrix.CreateTranslation(new Vector3(canvasCenter, 0f));
+          * Matrix.CreateTranslation(new Vector3(layerCenter, 0f));
     }
 
     public override void _Process(float delta)

@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
+using Opal.Graphics;
 using Opal.Managers;
 using Opal.Params;
 
@@ -135,9 +136,9 @@ namespace Opal.Hierarchy
       base._PhysicsProcess(delta);
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
     }
 
     public override void _ExitTree()

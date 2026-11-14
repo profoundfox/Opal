@@ -25,11 +25,11 @@ namespace Opal
       set => tracker.Set(ref renderSize, value);
     }
 
-    private Color canvasColor = Color.CornflowerBlue;
+    private Color layerColor = Color.CornflowerBlue;
     public Color CanvasColor
     {
-      get => canvasColor;
-      set => tracker.Set(ref canvasColor, value);
+      get => layerColor;
+      set => tracker.Set(ref layerColor, value);
     }
 
     private bool mouseVisible = true;
@@ -52,14 +52,14 @@ namespace Opal
     {
       Core.Instance.Graphics.IsFullScreen = Fullscreen;
 
-      Core.Canvas.RenderSize = RenderSize;
-      //Core.Canvas.CanvasColor = CanvasColor;
+      Core.Batch.ProjectionScaling.Size = RenderSize;
+      //Core.Batch.CanvasColor = CanvasColor;
       
       Core.Instance.Graphics.HardwareModeSwitch = HardwareModeSwitch;
 
       Core.Instance.IsMouseVisible = MouseVisible;
 
-      Core.Canvas.UpdateTransform();
+      Core.Batch.ProjectionScaling.Transform();
       Core.Instance.Graphics.ApplyChanges();
     }
   }

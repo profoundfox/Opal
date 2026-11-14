@@ -16,31 +16,50 @@ namespace Opal.Graphics
     private bool _preciseScaling;
     private Color _clearColor;
     private Effect? _finalPassEffect;
-
+    
+    /// <summary>
+    /// Gets or sets the size of the render target.
+    /// </summary>
     public Extent Size
     { 
       get => _size; 
       set => _size = value; 
     }
-
+    
+    /// <summary>
+    /// Gets or sets whether the scaling should be pixel-precise.
+    /// </summary>
     public bool PreciseScaling
     { 
       get => _preciseScaling; 
       set => _preciseScaling = value; 
     }
-
+    
+    /// <summary>
+    /// Gets or sets the color used for wiping the screen.
+    /// </summary>
     public Color ClearColor
     { 
       get => _clearColor; 
       set => _clearColor = value;
     }
-
+    
+    /// <summary>
+    /// Gets or sets the effect which will be used on top of the render target; affecting the entire projection; this can be null.
+    /// </summary>
     public Effect? FinalPassEffect
     {
       get => _finalPassEffect;
       set => _finalPassEffect = value;
     }
-
+    
+    /// <summary>
+    /// Creates a new <see cref="ProjectionScaling"/> with all parameters inputed.
+    /// </summary>
+    /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
+    /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
+    /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
+    /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
     public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect)
     {
       _size = size;
@@ -64,25 +83,56 @@ namespace Opal.Graphics
       Transform();
     }
 
+    /// <summary>
+    /// Creates a new <see cref="ProjectionScaling"/> without an effect shader.
+    /// </summary>
+    /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
+    /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
+    /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
     public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling) 
       : this(size, clearColor, preciseScaling, null) { }
 
+    /// <summary>
+    /// Creates a new <see cref="ProjectionScaling"/> without an effect shader nor pixel-precise scaling.
+    /// </summary>
+    /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
+    /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
     public ProjectionScaling(Extent size, Color clearColor)
       : this(size, clearColor, true) { }
 
+    /// <summary>
+    /// Creates a new <see cref="ProjectionScaling"/> without an inputed effect shader, pixel-precise scaling nor a inputed clear color.
+    /// </summary>
+    /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
     public ProjectionScaling(Extent size)
       : this(size, Color.CornflowerBlue) { }
 
+    /// <summary>
+    /// Creates a new <see cref="ProjectionScaling"/> without inputed parameters.
+    /// </summary>
     public ProjectionScaling()
       : this(new Extent(640, 360)) { }
 
-
+    
+    /// <summary>
+    /// Sets the current <see cref="RenderTarget2D"/> to the internal one, and clears the screen with <see cref="ClearColor"/>.
+    /// </summary>
+    /// <remarks>
+    ///   The sprites you wish to draw should come after this, and before calling <see cref="End(SpriteBatch, GraphicsDevice)"/>
+    /// </remarks>
     public void Start(GraphicsDevice graphicsDevice)
     {
       graphicsDevice.SetRenderTarget(_renderTarget);
       graphicsDevice.Clear(_clearColor);
     }
-
+      
+    /// <summary>
+    /// Draws the internal <see cref="RenderTarget2D"/> with the correct scaling from <see cref="Transform"/>.
+    /// This ensures that the size of sprites remains consistent across different screen sizes.
+    /// </summary>
+    /// <remarks>
+    /// If a <see cref="FinalPassEffect"/> has been chosen, it will be used here.
+    /// </remarks>
     public void End(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice)
     {
       graphicsDevice.SetRenderTarget(null);
@@ -92,7 +142,13 @@ namespace Opal.Graphics
       spriteBatch.Draw(_renderTarget, _destination, Color.White);
       spriteBatch.End();
     }
-
+    
+    /// <summary>
+    /// Called whenever the screen is resized to ensure that content remains in ratio.
+    /// </summary>
+    /// <remarks>
+    /// If <see cref="PreciseScaling"/> is true, the size will remain as integer values.
+    /// </remarks>
     public void Transform()
     {
       var pp = Core.Instance.GraphicsDevice.PresentationParameters;

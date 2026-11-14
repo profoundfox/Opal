@@ -6,7 +6,7 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace Opal.Graphics
 {
-  public sealed class TileItem : Layered, IRenderItem, IPoolable
+  public sealed class TileRenderUnit : Layered, IRenderUnit, IPoolable
   {
     public int Index { get; set; }
 
@@ -71,7 +71,7 @@ namespace Opal.Graphics
       Columns = 0;
       Rows = 0;
 
-      ObjectPool<TileItem>.Return(this);
+      ObjectPool<TileRenderUnit>.Return(this);
     }
   }
 }

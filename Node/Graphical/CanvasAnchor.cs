@@ -1,21 +1,22 @@
 using Opal.Managers;
 using Opal.Params;
 using Microsoft.Xna.Framework;
+using Opal.Graphics;
 
 namespace Opal.Hierarchy
 {
   ///<summary>
-  /// A node that acts as an 'anchor' for <see cref="Canvas2D"/>, this is not in an orientation sense – more so configuration of it.
+  /// A node that acts as an 'anchor' for <see cref="BatchLayer"/>, this is not in an orientation sense – more so configuration of it.
   ///</summary>
   ///<remarks>
-  /// Acts as an interface for the canvas' parameters, such as the ambient color, sky-box, etc.
+  /// Acts as an interface for the layer' parameters, such as the ambient color, sky-box, etc.
   ///</remarks>
   public class CanvasAnchor : Node
   {
     ///<summary>
     ///
     ///</summary>
-    public Canvas2D Canvas { get; private set; }
+    public BatchLayer Layer { get; private set; }
 
     ///<summary>
     /// The color of the 'background', in the sense that where there is nothingness, this color appears.
@@ -23,34 +24,21 @@ namespace Opal.Hierarchy
     [Export]
     public Color BackBufferColor { get; set; }
 
-    ///<summary>
-    /// The tint applied to all regular calls, modified by lighting.
-    ///</summary>
-    ///<remarks>
-    /// This system is weird, not my prefered method, but there is a shortage of documentation for HLSL.
-    ///</remarks>
-    [Export]
-    public Color AmbientColor { get; set; }
-
     public override void _EnterTree()
     {
       base._EnterTree();
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      Canvas = canvas;
-
-      Canvas.AmbientColor = AmbientColor;
-      Canvas.CanvasColor = BackBufferColor;
+      Layer = layer;
+      Layer.ProjectionScaling.ClearColor = BackBufferColor;
     }
 
     public override void _ExitTree()
     {
       BackBufferColor = Color.CornflowerBlue;
-      AmbientColor = Color.White;
-
-      Canvas = null;
+      Layer = null;
 
       base._ExitTree();
     }

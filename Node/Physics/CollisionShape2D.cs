@@ -53,9 +53,9 @@ namespace Opal.Hierarchy
       CheckOneWay();
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       if (!Core.Prefs.General.ShowCollision)
         return;
@@ -99,7 +99,7 @@ namespace Opal.Hierarchy
         };
       }
 
-      Core.Canvas.Submit(call);
+      Core.Batch.Submit(call);
     }
 
     private void CheckOneWay()

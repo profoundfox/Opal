@@ -8,7 +8,7 @@ using Opal.Tools;
 
 namespace Opal.Graphics
 {
-  public sealed class FontRenderUnit : Layered, IRender, IPoolable
+  public sealed class FontRenderUnit : Layered, IRenderUnit, IPoolable
   {
     public int Index { get; set; }
 

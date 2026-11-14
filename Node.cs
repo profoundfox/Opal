@@ -5,6 +5,7 @@ using System.Diagnostics.Tracing;
 using System.Linq;
 using Opal.Managers;
 using Opal.Runtime;
+using Opal.Graphics;
 
 namespace Opal.Hierarchy
 {
@@ -179,8 +180,8 @@ namespace Opal.Hierarchy
     public virtual void _PhysicsProcess(float delta) { }
     public virtual void PhysicsProcess(float delta) { }
 
-    public virtual void _Submit(Canvas2D canvas) { }
-    public virtual void Submit(Canvas2D canvas) { }
+    public virtual void _Submit(BatchLayer layer) { }
+    public virtual void Submit(BatchLayer layer) { }
 
 
     public void SetPhysicsProcess(bool value)

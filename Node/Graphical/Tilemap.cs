@@ -109,9 +109,9 @@ namespace Opal.Hierarchy
           _tiles[x, y] = data[x, y] - IndexOffset;
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       if (_tiles == null || Tileset == null || !Material.Global.Visible)
         return;
@@ -149,7 +149,7 @@ namespace Opal.Hierarchy
         Matrix = Seperated ? null : Core.Token.Get<Camera2D>()?.GetTransform()
       };
 
-      Core.Canvas.Submit(call);
+      Core.Batch.Submit(call);
     }
   }
 }

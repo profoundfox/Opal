@@ -32,9 +32,9 @@ namespace Opal.Hierarchy
       cameraPos = new Vector2(cam.Transform.Global.Position.X, cam.Transform.Global.Position.Y);
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       if (!Material.Global.Visible)
         return;
@@ -117,7 +117,7 @@ namespace Opal.Hierarchy
             Matrix = Seperated ? null : Core.Token.Get<Camera2D>()?.GetTransform(),
           };
 
-          canvas.Submit(call);
+          layer.Submit(call);
         }
       }
     }

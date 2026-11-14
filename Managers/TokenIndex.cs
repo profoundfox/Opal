@@ -241,8 +241,8 @@ namespace Opal.Managers
 
         if (inst is ICall caller && !pendingRemove.Contains(inst))
         {
-          caller._Submit(Core.Canvas);
-          caller.Submit(Core.Canvas);
+          caller._Submit(Core.Batch);
+          caller.Submit(Core.Batch);
         }
       }
 

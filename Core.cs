@@ -16,6 +16,7 @@ using Opal.Params;
 using Opal.Hierarchy;
 using Opal.IO;
 using Opal.Input;
+using Opal.Geometry;
 
 namespace Opal
 {
@@ -71,9 +72,17 @@ namespace Opal
     /// As mentioned – this is designed to be dynamic, but it ships purely with <see cref="PipelineLoader">.
     /// </remarks>
     public static ResourceManager Resource { get; private set; }
+    
+    /// <summary>
+    /// The container for <see cref="IRenderLayer"/>s, such as <see cref="Batch"/>.
+    /// </summary>
+    /// <remarks>
+    /// This used to be the 'main' method of drawing, but it now acts as more of a manager; which allows for more flexibility.
+    /// </remarks>
+    public static BaseRenderer2D Renderer2D { get; private set; }
 
     /// <summary>
-    /// Handles the drawing of calls to the canvas, as well as frontends for submitting calls.
+    /// Handles the drawing of calls to the <see cref="Renderer2D"/>, as well as frontends for submitting calls.
     /// </summary>
     /// <remarks>
     ///   <para>
@@ -81,11 +90,10 @@ namespace Opal
     ///   That means that it will never be as efficient as a system that comes with this from-source, but this is my best implimentation of it.
     ///   </para>
     ///   <para>
-    ///   The lighting system is fairly straight forward, coming with functions for submitting light calls, ligthing calls and calls not affected by light.
-    ///   Though one can project graphics purely through this, it is reccomended to use nodes for this, nodes such as <see cref="Sprite2D"/> and <see cref="PointLight2D"/>.
+    ///   Previously, <see cref="Renderer2D"/> had this role, this currently acts as a de-facto replacement.
     ///   </para>
     /// </remarks>
-    public static Canvas2D Canvas { get; private set; }
+    public static BatchLayer Batch { get; private set; }
 
     /// <summary>
     /// Handles input for the engine, currently supporting gamepads, keyboards and mouses.
@@ -144,9 +152,9 @@ namespace Opal
 
       base.Initialize();
       
-      Canvas = new Canvas2D();
-
-      Canvas.Initialize();
+      Renderer2D = new BaseRenderer2D();
+      Batch = new BatchLayer(new Extent(640, 360), Color.Black, true, null);
+      Renderer2D.Add(Batch);
 
       ImGuiRenderer = new ImGuiRenderer(this);
       ImGuiRenderer.RebuildFontAtlas();
@@ -191,7 +199,7 @@ namespace Opal
 
     protected override void Draw(GameTime gameTime)
     {
-      Canvas.Draw(Resources.SpriteBatch);
+      Renderer2D.Draw(Resources.SpriteBatch, GraphicsDevice);
 
       base.Draw(gameTime);
     }

@@ -6,9 +6,14 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Opal.Geometry;
 using Opal.Managers;
+using Opal.Runtime;
 
 namespace Opal.Graphics
 {
+  /// <summary>
+  /// A render layer which groups <see cref="SpriteBatch"/> calls together based on shared parameters.
+  /// This allows for a more streamlined process; removing the hassle of having to call Start and End.
+  /// </summary>
   public class BatchLayer : IRenderLayer
   {
     private List<IRenderUnit> _calls = new();
@@ -18,14 +23,41 @@ namespace Opal.Graphics
   
     private ProjectionScaling _sizedTarget;
     private Rectangle _destination;
-
+    
+    /// <summary>
+    /// Gets the internal <see cref="RenderTarget2D"> that <see cref="IRenderUnit"> are projected to.
+    /// </summary>
     public ProjectionScaling ProjectionScaling { get => _sizedTarget; }
-
+    
+    /// <summary>
+    /// Creates a new <see cref="BatchLayer"/> with all parameters inputed.
+    /// </summary>
+    /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
+    /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
+    /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
+    /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
     public BatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect)
     {
       _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling, finalPassEffect);
     }
+    
+    /// <summary>
+    /// Submits a <see cref="IRenderUnit"> to be drawn.
+    /// </summary>
+    /// <remarks>
+    /// Should be used within a <see cref="IProcess.Process(float)"/>, or the specialised <see cref="ICall.Submit(BatchLayer)"/>.
+    /// Both of which are called in the exact same way, but split up for organizational purposes.
+    /// </remarks>
+    public void Submit(IRenderUnit call)
+    {
+      if (call == null) throw new ArgumentNullException(nameof(call));
 
+      _calls.Add(call);
+    }
+    
+    /// <summary>
+    /// Draws, or more precisely flushes, the <see cref="IRenderUnit"/>.
+    /// </summary>
     public void Draw(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
     {
       _sizedTarget.Start(graphicsDevice);
@@ -34,7 +66,20 @@ namespace Opal.Graphics
       
       _sizedTarget.End(spriteBatch, graphicsDevice);
     }
-
+    
+    /// <summary>
+    /// <para>
+    ///   Goes through the submitted <see cref="IRenderUnit"/>, and groups them into <see cref="RenderBucket"/>s with identical properties. 
+    ///   Afterwards, it goes through the sorted <see cref="IRenderUnit"/> and draws them.
+    /// </para>
+    /// <para>
+    ///   The batches are sorted based on their depth. I was not satisfied with <see cref="SpriteBatch"/>'s default sorting (which is floating values from 0--1). 
+    ///   This allows for more flexible formats.
+    /// <para>
+    /// <para>
+    ///   Pools this batch's <see cref="RenderBucket">s, so that if an identical <see cref="RenderBucket"/> appears the next frame, it will be reused. 
+    /// </para>
+    /// </summary>
     public void Flush(SpriteBatch spriteBatch, List<IRenderUnit> source)
     {
       if (source.Count == 0)
@@ -112,7 +157,10 @@ namespace Opal.Graphics
       }
       _activeBuckets.Clear();
     }
-
+    
+    /// <summary>
+    /// Sorts the render buckets based on their depth. I do not have much information on the type of sort, as I did not write this.
+    /// </summary>
     private void Sort(List<RenderBucket> list)
     {
       int count = list.Count;
@@ -129,7 +177,10 @@ namespace Opal.Graphics
         list[j + 1] = keyRenderUnit;
       }
     }
-
+    
+    /// <summary>
+    /// Draws the <see cref=RenderBucket/>s. 
+    /// </summary>
     private void HandleBuckets(SpriteBatch spriteBatch, List<RenderBucket> buckets)
     {
       for (int b = 0; b < _activeBuckets.Count; b++)

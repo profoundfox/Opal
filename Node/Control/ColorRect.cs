@@ -13,9 +13,9 @@ namespace Opal.Hierarchy
   {
     public Color Color { get; set; }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       Color surface = ColorExtension.Multiply(Material.Global.SelfModulate, Material.Global.Modulate);
       Color final = ColorExtension.Multiply(Color, surface);
@@ -43,7 +43,7 @@ namespace Opal.Hierarchy
         Matrix = Seperated ? null : Core.Token.Get<Camera2D>()?.GetTransform(),
       };
 
-      Core.Canvas.Submit(call);
+      Core.Batch.Submit(call);
     }
   }
 }

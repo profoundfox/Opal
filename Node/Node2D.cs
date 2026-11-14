@@ -122,9 +122,9 @@ namespace Opal.Hierarchy
       base._Process(delta);
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
     }
   }
 }

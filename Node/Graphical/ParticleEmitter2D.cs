@@ -96,9 +96,9 @@ namespace Opal.Hierarchy
       _particles.RemoveAll(p => p.IsFinished);
     }
 
-    public override void _Submit(Canvas2D canvas)
+    public override void _Submit(BatchLayer layer)
     {
-      base._Submit(canvas);
+      base._Submit(layer);
 
       foreach (var particle in _particles)
       {
@@ -120,7 +120,7 @@ namespace Opal.Hierarchy
         };
         call.Depth = 99;
 
-        Core.Canvas.Submit(call);
+        Core.Batch.Submit(call);
       }
     }
   }
