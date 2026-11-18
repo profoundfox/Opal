@@ -14,7 +14,7 @@ namespace Opal.Graphics
   /// A render layer which groups <see cref="SpriteBatch"/> calls together based on shared parameters.
   /// This allows for a more streamlined process; removing the hassle of having to call Start and End.
   /// </summary>
-  public class BatchLayer : IRenderLayer
+  public class BatchLayer : IRenderLayer, IHasProjection 
   {
     private List<IRenderUnit> _calls = new();
 
@@ -23,11 +23,20 @@ namespace Opal.Graphics
   
     private ProjectionScaling _sizedTarget;
     private Rectangle _destination;
+
+    private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onDraw;
     
     /// <summary>
     /// Gets the internal <see cref="RenderTarget2D"> that <see cref="IRenderUnit"> are projected to.
     /// </summary>
     public ProjectionScaling ProjectionScaling { get => _sizedTarget; }
+
+
+    public event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? OnDraw
+    {
+      add => _onDraw += value;
+      remove => _onDraw -= value;
+    }
     
     /// <summary>
     /// Creates a new <see cref="BatchLayer"/> with all parameters inputed.
@@ -63,6 +72,7 @@ namespace Opal.Graphics
       _sizedTarget.Start(graphicsDevice);
 
       Flush(spriteBatch, _calls);
+      _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
       
       _sizedTarget.End(spriteBatch, graphicsDevice);
     }

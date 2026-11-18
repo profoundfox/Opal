@@ -1,6 +1,7 @@
 #nullable enable
 
 using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Opal.Geometry;
@@ -16,7 +17,7 @@ namespace Opal.Graphics
     private bool _preciseScaling;
     private Color _clearColor;
     private Effect? _finalPassEffect;
-    
+
     /// <summary>
     /// Gets or sets the size of the render target.
     /// </summary>
@@ -43,7 +44,7 @@ namespace Opal.Graphics
       get => _clearColor; 
       set => _clearColor = value;
     }
-    
+
     /// <summary>
     /// Gets or sets the effect which will be used on top of the render target; affecting the entire projection; this can be null.
     /// </summary>
@@ -52,6 +53,7 @@ namespace Opal.Graphics
       get => _finalPassEffect;
       set => _finalPassEffect = value;
     }
+
     
     /// <summary>
     /// Creates a new <see cref="ProjectionScaling"/> with all parameters inputed.
