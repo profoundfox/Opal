@@ -9,13 +9,13 @@ namespace Opal.Managers
   /// <summary>
   /// The container for <see cref="IRenderLayer"/>s; managing their drawing cycles.
   /// </summary>
-  public class BaseRenderer2D : BaseObject
+  public class BaseRenderer2D : BaseObject 
   {
     /// <summary>
     /// Gets the list of <see cref="IRenderLayer"/>s.
     /// </summary>
     public List<IRenderLayer> Layers { get; private set; } 
-    
+
     /// <summary>
     /// Creates a new <see cref="BaseRenderer2D"/>.
     /// </summary>
@@ -25,13 +25,18 @@ namespace Opal.Managers
     }
     
     /// <summary>
-    /// Adds the inputed <see cref="IRenderLayer"/>, if it isn't already added, to <see cref="Layers">.
+    /// Adds the inputed <see cref="IRenderLayer"/>, if it isn't already added, to <see cref="Layers"/>.
     /// </summary>
     /// <param name="renderLayer"> The <see cref="IRenderLayer"/> in question </param>.
     public void Add(IRenderLayer renderLayer)
     {
       if (!Layers.Contains(renderLayer))
         Layers.Add(renderLayer);
+    }
+
+    public void Add(int index, IRenderLayer renderLayer)
+    {
+
     }
 
     /// Removes the inputed <see cref="IRenderLayer"/> from <see cref="Layers">.

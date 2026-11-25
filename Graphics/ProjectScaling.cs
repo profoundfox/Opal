@@ -17,6 +17,16 @@ namespace Opal.Graphics
     private bool _preciseScaling;
     private Color _clearColor;
     private Effect? _finalPassEffect;
+    private BloomFilter _bloomFilter;
+
+    private event Action<GraphicsDevice>? _preDraw;
+    private event Action<SpriteBatch, GraphicsDevice>? _onDraw;
+
+    public event Action<GraphicsDevice>? PreDraw
+    {
+      add => _preDraw += value;
+      remove => _preDraw -= value;
+    }
 
     /// <summary>
     /// Gets or sets the size of the render target.
@@ -62,7 +72,7 @@ namespace Opal.Graphics
     /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
     /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
     /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
-    public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect)
+    public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect, GraphicsDevice graphicsDevice)
     {
       _size = size;
       _clearColor = clearColor;
@@ -83,6 +93,11 @@ namespace Opal.Graphics
 
       Core.Instance.Window.ClientSizeChanged += (_, _) => Transform();
       Transform();
+
+      _bloomFilter = new BloomFilter();
+      _bloomFilter.Load(graphicsDevice, Size.Width, Size.Height);
+
+      _bloomFilter.BloomPreset = BloomFilter.BloomPresets.SuperWide;
     }
 
     /// <summary>
@@ -91,29 +106,29 @@ namespace Opal.Graphics
     /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
     /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
     /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
-    public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling) 
-      : this(size, clearColor, preciseScaling, null) { }
+    public ProjectionScaling(Extent size, Color clearColor, bool preciseScaling, GraphicsDevice graphicsDevice) 
+      : this(size, clearColor, preciseScaling, null, graphicsDevice) { }
 
     /// <summary>
     /// Creates a new <see cref="ProjectionScaling"/> without an effect shader nor pixel-precise scaling.
     /// </summary>
     /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
     /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
-    public ProjectionScaling(Extent size, Color clearColor)
-      : this(size, clearColor, true) { }
+    public ProjectionScaling(Extent size, Color clearColor, GraphicsDevice graphicsDevice)
+      : this(size, clearColor, true, graphicsDevice) { }
 
     /// <summary>
     /// Creates a new <see cref="ProjectionScaling"/> without an inputed effect shader, pixel-precise scaling nor a inputed clear color.
     /// </summary>
     /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
-    public ProjectionScaling(Extent size)
-      : this(size, Color.CornflowerBlue) { }
+    public ProjectionScaling(Extent size, GraphicsDevice graphicsDevice)
+      : this(size, Color.CornflowerBlue, graphicsDevice) { }
 
     /// <summary>
     /// Creates a new <see cref="ProjectionScaling"/> without inputed parameters.
     /// </summary>
-    public ProjectionScaling()
-      : this(new Extent(640, 360)) { }
+    public ProjectionScaling(GraphicsDevice graphicsDevice)
+      : this(new Extent(640, 360), graphicsDevice) { }
 
     
     /// <summary>
@@ -137,11 +152,14 @@ namespace Opal.Graphics
     /// </remarks>
     public void End(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice)
     {
+      Texture2D bloom = _bloomFilter.Draw(_renderTarget, _destination.Width, _destination.Height);
+
       graphicsDevice.SetRenderTarget(null);
       graphicsDevice.Clear(Color.Black);
 
       spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, effect: _finalPassEffect);
       spriteBatch.Draw(_renderTarget, _destination, Color.White);
+      spriteBatch.Draw(bloom, _destination,Color.White);
       spriteBatch.End();
     }
     

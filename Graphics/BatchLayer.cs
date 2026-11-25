@@ -23,15 +23,27 @@ namespace Opal.Graphics
   
     private ProjectionScaling _sizedTarget;
     private Rectangle _destination;
-
+    
+    private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _preDraw;
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onDraw;
     
     /// <summary>
     /// Gets the internal <see cref="RenderTarget2D"> that <see cref="IRenderUnit"> are projected to.
     /// </summary>
     public ProjectionScaling ProjectionScaling { get => _sizedTarget; }
+    
+    /// <summary>
+    /// Called before the calls are flushed.
+    /// </summary>
+    public event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? PreDraw
+    {
+      add => _preDraw += value;
+      remove => _onDraw -= value;
+    }
 
-
+    /// <summary>
+    /// Called after the calls are flushed.
+    /// </summary>
     public event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? OnDraw
     {
       add => _onDraw += value;
@@ -47,7 +59,7 @@ namespace Opal.Graphics
     /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
     public BatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect)
     {
-      _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling, finalPassEffect);
+      _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling, finalPassEffect, Core.Instance.GraphicsDevice);
     }
     
     /// <summary>
@@ -70,7 +82,8 @@ namespace Opal.Graphics
     public void Draw(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
     {
       _sizedTarget.Start(graphicsDevice);
-
+    
+      _preDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
       Flush(spriteBatch, _calls);
       _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
       
