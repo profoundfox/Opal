@@ -98,6 +98,7 @@ namespace Opal.Graphics
       _bloomFilter.Load(graphicsDevice, Size.Width, Size.Height);
 
       _bloomFilter.BloomPreset = BloomFilter.BloomPresets.SuperWide;
+      _bloomFilter.BloomThreshold = 0.1f;
     }
 
     /// <summary>
@@ -152,7 +153,7 @@ namespace Opal.Graphics
     /// </remarks>
     public void End(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice)
     {
-      Texture2D bloom = _bloomFilter.Draw(_renderTarget, _destination.Width, _destination.Height);
+      Texture2D bloom = _bloomFilter.Draw(_renderTarget, Size.Width, Size.Height);
 
       graphicsDevice.SetRenderTarget(null);
       graphicsDevice.Clear(Color.Black);
