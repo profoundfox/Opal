@@ -157,7 +157,7 @@ namespace Opal.Graphics
       graphicsDevice.SetRenderTarget(null);
       graphicsDevice.Clear(Color.Black);
 
-      spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, SamplerState.PointClamp, effect: _finalPassEffect);
+      spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.Additive, SamplerState.PointClamp, effect: _finalPassEffect);
       spriteBatch.Draw(_renderTarget, _destination, Color.White);
       spriteBatch.Draw(bloom, _destination,Color.White);
       spriteBatch.End();
