@@ -23,8 +23,8 @@ namespace Opal.Hierarchy
     {
       get
       {
-        float width = Core.Batch.ProjectionScaling.Size.Width / Zoom.X;
-        float height = Core.Batch.ProjectionScaling.Size.Height / Zoom.Y;
+        float width = Core.Batch.Projection.Size.Width / Zoom.X;
+        float height = Core.Batch.Projection.Size.Height / Zoom.Y;
 
         Vector2 posToUse = Transform.Global.Position;
 
@@ -54,7 +54,7 @@ namespace Opal.Hierarchy
 
       Vector2 topLeft = Vector2.Transform(Vector2.Zero, inverse);
       Vector2 bottomRight = Vector2.Transform(
-          new Vector2(Core.Batch.ProjectionScaling.Size.Width, Core.Batch.ProjectionScaling.Size.Height),
+          new Vector2(Core.Batch.Projection.Size.Width, Core.Batch.Projection.Size.Height),
           inverse
       );
 
@@ -75,8 +75,8 @@ namespace Opal.Hierarchy
     public Matrix GetTransform(bool useOffset = true)
     {
       Vector2 layerCenter = new(
-          Core.Batch.ProjectionScaling.Size.Width * 0.5f,
-          Core.Batch.ProjectionScaling.Size.Height * 0.5f
+          Core.Batch.Projection.Size.Width * 0.5f,
+          Core.Batch.Projection.Size.Height * 0.5f
       );
 
       Vector2 cameraPosition = Transform.Global.Position;

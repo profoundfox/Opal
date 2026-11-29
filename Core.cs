@@ -153,7 +153,7 @@ namespace Opal
       base.Initialize();
       
       Renderer2D = new BaseRenderer2D();
-      Batch = new BatchLayer(new Extent(640, 360), Color.Black, true, null);
+      Batch = new BatchLayer(new Extent(640, 360), Color.Black, true, null, GraphicsDevice);
       Renderer2D.Add(Batch);
 
       ImGuiRenderer = new ImGuiRenderer(this);

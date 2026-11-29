@@ -32,7 +32,7 @@ namespace Opal.Hierarchy
     public override void _Submit(BatchLayer layer)
     {
       Layer = layer;
-      Layer.ProjectionScaling.ClearColor = BackBufferColor;
+      Layer.Projection.ClearColor = BackBufferColor;
     }
 
     public override void _ExitTree()

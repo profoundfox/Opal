@@ -22,15 +22,18 @@ namespace Opal.Graphics
     private List<RenderBucket> _activeBuckets = new();
   
     private ProjectionScaling _sizedTarget;
-    private Rectangle _destination;
+
+    private BloomFilter _bloomFilter;
     
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _preDraw;
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onDraw;
+
+    private Texture2D? _bloom;
     
     /// <summary>
     /// Gets the internal <see cref="RenderTarget2D"> that <see cref="IRenderUnit"> are projected to.
     /// </summary>
-    public ProjectionScaling ProjectionScaling { get => _sizedTarget; }
+    public ProjectionScaling Projection { get => _sizedTarget; }
     
     /// <summary>
     /// Called before the calls are flushed.
@@ -57,9 +60,15 @@ namespace Opal.Graphics
     /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
     /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
     /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
-    public BatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect)
+    public BatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect, GraphicsDevice graphicsDevice)
     {
-      _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling, finalPassEffect, Core.Instance.GraphicsDevice);
+      _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling);
+
+      _bloomFilter = new BloomFilter();
+      _bloomFilter.Load(graphicsDevice, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
+
+      _bloomFilter.BloomPreset = BloomFilter.BloomPresets.SuperWide;
+      _bloomFilter.BloomThreshold = 0.1f;
     }
     
     /// <summary>
@@ -81,15 +90,18 @@ namespace Opal.Graphics
     /// </summary>
     public void Draw(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
     {
-      _sizedTarget.Start(graphicsDevice);
-    
       _preDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
       Flush(spriteBatch, _calls);
       _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
-      
-      _sizedTarget.End(spriteBatch, graphicsDevice);
+
+      _bloom = _bloomFilter.Draw(_sizedTarget.Internal, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
     }
     
+    public void Post(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
+    {
+      spriteBatch.Draw(_bloom, _sizedTarget.Destination, Color.White);
+    }
+
     /// <summary>
     /// <para>
     ///   Goes through the submitted <see cref="IRenderUnit"/>, and groups them into <see cref="RenderBucket"/>s with identical properties. 
@@ -228,5 +240,6 @@ namespace Opal.Graphics
         spriteBatch.End();
       }
     }
+
   }
 }
