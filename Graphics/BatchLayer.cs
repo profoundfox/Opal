@@ -30,10 +30,14 @@ namespace Opal.Graphics
 
     private Texture2D? _bloom;
     
+    private int _depth;
+
     /// <summary>
     /// Gets the internal <see cref="RenderTarget2D"> that <see cref="IRenderUnit"> are projected to.
     /// </summary>
     public ProjectionScaling Projection { get => _sizedTarget; }
+
+    public int Depth { get => _depth; set => _depth = value; }
     
     /// <summary>
     /// Called before the calls are flushed.

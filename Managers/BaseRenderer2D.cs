@@ -1,6 +1,8 @@
 #nullable enable
 
+using System;
 using System.Collections.Generic;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Opal.Graphics;
@@ -12,6 +14,7 @@ namespace Opal.Managers
   /// </summary>
   public class BaseRenderer2D : BaseObject 
   {
+    private HashSet<int> _usedDepths;
     /// <summary>
     /// Gets the list of <see cref="IRenderLayer"/>s.
     /// </summary>
@@ -22,6 +25,7 @@ namespace Opal.Managers
     /// </summary>
     public BaseRenderer2D()
     {
+      _usedDepths = new HashSet<int>();
       Layers = new List<IRenderLayer>();
     }
     
@@ -29,15 +33,15 @@ namespace Opal.Managers
     /// Adds the inputed <see cref="IRenderLayer"/>, if it isn't already added, to <see cref="Layers"/>.
     /// </summary>
     /// <param name="renderLayer"> The <see cref="IRenderLayer"/> in question </param>.
-    public void Add(IRenderLayer renderLayer)
+    public void Add(IRenderLayer renderLayer, int depth)
     {
       if (!Layers.Contains(renderLayer))
+      {
+        correctDepth(depth, out depth);
+        
+        renderLayer.Depth = depth;
         Layers.Add(renderLayer);
-    }
-
-    public void Add(int depth, IRenderLayer renderLayer)
-    {
-
+      }
     }
 
     /// Removes the inputed <see cref="IRenderLayer"/> from <see cref="Layers">.
@@ -46,7 +50,22 @@ namespace Opal.Managers
     public void Remove(IRenderLayer renderLayer)
     {
       if (Layers.Contains(renderLayer))
+      {
         Layers.Remove(renderLayer);
+      }
+    }
+    
+    private bool correctDepth(int depth, out int outDepth)
+    {
+      if (!_usedDepths.Contains(depth))
+      {
+        _usedDepths.Add(depth);
+        outDepth = depth;
+        return true;
+      }
+
+      depth += 1;
+      return correctDepth(depth, out outDepth);
     }
     
     /// <summary>

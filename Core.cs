@@ -154,7 +154,10 @@ namespace Opal
       
       Renderer2D = new BaseRenderer2D();
       Batch = new BatchLayer(new Extent(640, 360), Color.Black, true, null, GraphicsDevice);
-      Renderer2D.Add(Batch);
+      Renderer2D.Add(Batch, 0);
+      Renderer2D.Add(new BatchLayer(new Extent(640*2, 360*2), Color.Black, true, null, GraphicsDevice), 0);
+
+
 
       ImGuiRenderer = new ImGuiRenderer(this);
       ImGuiRenderer.RebuildFontAtlas();
