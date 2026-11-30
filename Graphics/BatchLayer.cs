@@ -28,6 +28,8 @@ namespace Opal.Graphics
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _preDraw;
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onDraw;
 
+    private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onPost;
+
     private Texture2D? _bloom;
     
     private int _depth;
@@ -58,6 +60,15 @@ namespace Opal.Graphics
     }
     
     /// <summary>
+    /// Called after the post-processing.
+    /// </summary>
+    public event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? OnPost
+    {
+      add => _onPost += value;
+      remove => _onPost -= value;
+    }
+
+    /// <summary>
     /// Creates a new <see cref="BatchLayer"/> with all parameters inputed.
     /// </summary>
     /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
@@ -71,8 +82,8 @@ namespace Opal.Graphics
       _bloomFilter = new BloomFilter();
       _bloomFilter.Load(graphicsDevice, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
 
-      _bloomFilter.BloomPreset = BloomFilter.BloomPresets.SuperWide;
-      _bloomFilter.BloomThreshold = 0.1f;
+      _bloomFilter.BloomThreshold = 0.5f;
+      _bloomFilter.BloomStrengthMultiplier = 1.2f;
     }
     
     /// <summary>
@@ -99,6 +110,7 @@ namespace Opal.Graphics
       _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
 
       _bloom = _bloomFilter.Draw(_sizedTarget.Internal, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
+      _onPost?.Invoke(spriteBatch, graphicsDevice, renderer);
     }
     
     public void Post(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
