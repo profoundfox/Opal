@@ -19,11 +19,12 @@ namespace Opal.Params
     public Color SelfModulate { get; init; }
 
     public bool Separated { get; init; }
+    public bool Post { get; init; }
 
     public static readonly Material Identity =
-        new(true, Color.White, Color.White, null, SpriteEffects.None, false);
+        new(true, Color.White, Color.White, null, SpriteEffects.None, false, false);
 
-    public Material(bool visible, Color modulate, Color selfModulate, Effect shader, SpriteEffects spriteEffects, bool separated)
+    public Material(bool visible, Color modulate, Color selfModulate, Effect shader, SpriteEffects spriteEffects, bool separated, bool post)
     {
       Visible = visible;
       SelfModulate = selfModulate;
@@ -31,6 +32,7 @@ namespace Opal.Params
       Shader = shader;
       SpriteEffects = spriteEffects;
       Separated = separated;
+      Post = post;
     }
 
     public static Material Combine(in Material parent, in Material child)
@@ -41,7 +43,8 @@ namespace Opal.Params
           ColorExtension.Multiply(parent.SelfModulate, child.SelfModulate),
           child.Shader ?? parent.Shader,
           child.SpriteEffects,
-          child.Separated
+          child.Separated,
+          child.Post
       );
     }
   }

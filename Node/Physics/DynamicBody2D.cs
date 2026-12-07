@@ -34,7 +34,7 @@ namespace Opal.Hierarchy
       base._Process(delta);
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
     }

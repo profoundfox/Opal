@@ -6,7 +6,7 @@ using Opal.Graphics;
 namespace Opal.Hierarchy
 {
   ///<summary>
-  /// A node that acts as an 'anchor' for <see cref="BatchLayer"/>, this is not in an orientation sense – more so configuration of it.
+  /// A node that acts as an 'anchor' for <see cref="ProcessedBatchLayer"/>, this is not in an orientation sense – more so configuration of it.
   ///</summary>
   ///<remarks>
   /// Acts as an interface for the layer' parameters, such as the ambient color, sky-box, etc.
@@ -16,7 +16,7 @@ namespace Opal.Hierarchy
     ///<summary>
     ///
     ///</summary>
-    public BatchLayer Layer { get; private set; }
+    public ProcessedBatchLayer Layer { get; private set; }
 
     ///<summary>
     /// The color of the 'background', in the sense that where there is nothingness, this color appears.
@@ -29,7 +29,7 @@ namespace Opal.Hierarchy
       base._EnterTree();
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       Layer = layer;
       Layer.Projection.ClearColor = BackBufferColor;

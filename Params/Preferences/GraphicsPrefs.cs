@@ -52,14 +52,14 @@ namespace Opal
     {
       Core.Instance.Graphics.IsFullScreen = Fullscreen;
 
-      Core.Batch.Projection.Size = RenderSize;
-      //Core.Batch.CanvasColor = CanvasColor;
+      Core.ProcessedBatch.Projection.Size = RenderSize;
+      //Core.ProcessedBatch.CanvasColor = CanvasColor;
       
       Core.Instance.Graphics.HardwareModeSwitch = HardwareModeSwitch;
 
       Core.Instance.IsMouseVisible = MouseVisible;
 
-      Core.Batch.Projection.Transform();
+      Core.ProcessedBatch.Projection.Transform();
       Core.Instance.Graphics.ApplyChanges();
     }
   }

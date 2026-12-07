@@ -29,6 +29,7 @@ namespace Opal.Graphics
     public RenderTarget2D Internal
     {
       get => _renderTarget;
+      set => _renderTarget = value;
     }
 
     public Rectangle Destination

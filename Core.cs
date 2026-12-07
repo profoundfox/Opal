@@ -93,8 +93,8 @@ namespace Opal
     ///   Previously, <see cref="Renderer2D"/> had this role, this currently acts as a de-facto replacement.
     ///   </para>
     /// </remarks>
-    public static BatchLayer Batch { get; private set; }
-
+    public static ProcessedBatchLayer ProcessedBatch { get; private set; }
+    
     /// <summary>
     /// Handles input for the engine, currently supporting gamepads, keyboards and mouses.
     /// </summary>
@@ -153,9 +153,9 @@ namespace Opal
       base.Initialize();
       
       Renderer2D = new BaseRenderer2D();
-      Batch = new BatchLayer(new Extent(640, 360), Color.Black, true, null, GraphicsDevice);
-      Renderer2D.Add(Batch, 0);
-      Renderer2D.Add(new BatchLayer(new Extent(640*2, 360*2), Color.Black, true, null, GraphicsDevice), 0);
+      ProcessedBatch = new ProcessedBatchLayer(new Extent(640, 360), Color.Black, true, null, GraphicsDevice);
+      Renderer2D.Add(ProcessedBatch, 0);
+      Renderer2D.Add(new ProcessedBatchLayer(new Extent(640*2, 360*2), Color.Black, true, null, GraphicsDevice), 0);
 
 
 

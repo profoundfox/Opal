@@ -53,7 +53,7 @@ namespace Opal.Hierarchy
       CheckOneWay();
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
 
@@ -99,7 +99,7 @@ namespace Opal.Hierarchy
         };
       }
 
-      Core.Batch.Submit(call);
+      Core.ProcessedBatch.Submit(call);
     }
 
     private void CheckOneWay()

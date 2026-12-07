@@ -96,7 +96,7 @@ namespace Opal.Hierarchy
       _particles.RemoveAll(p => p.IsFinished);
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
 
@@ -120,7 +120,7 @@ namespace Opal.Hierarchy
         };
         call.Depth = 99;
 
-        Core.Batch.Submit(call);
+        Core.ProcessedBatch.Submit(call);
       }
     }
   }

@@ -32,7 +32,7 @@ namespace Opal.Hierarchy
       cameraPos = new Vector2(cam.Transform.Global.Position.X, cam.Transform.Global.Position.Y);
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
 

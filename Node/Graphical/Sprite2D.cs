@@ -73,7 +73,7 @@ namespace Opal.Hierarchy
 
     public Sprite2D() { }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       if (Texture == null || Material.Global.Visible == false)
         return;
@@ -106,8 +106,8 @@ namespace Opal.Hierarchy
       {
         Matrix = Seperated ? null : Core.Token.Get<Camera2D>()?.GetTransform(),
       };
-
-      Core.Batch.Submit(call);
+        
+      Core.ProcessedBatch.Submit(call);
     }
   }
 }

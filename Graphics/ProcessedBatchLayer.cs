@@ -14,9 +14,10 @@ namespace Opal.Graphics
   /// A render layer which groups <see cref="SpriteBatch"/> calls together based on shared parameters.
   /// This allows for a more streamlined process; removing the hassle of having to call Start and End.
   /// </summary>
-  public class BatchLayer : IRenderLayer, IHasProjection 
+  public class ProcessedBatchLayer : IRenderLayer, IHasProjection 
   {
     private List<IRenderUnit> _calls = new();
+    private List<IRenderUnit> _postCalls = new();
 
     private List<RenderBucket> _bucketPool = new();
     private List<RenderBucket> _activeBuckets = new();
@@ -27,7 +28,6 @@ namespace Opal.Graphics
     
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _preDraw;
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onDraw;
-
     private event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? _onPost;
 
     private Texture2D? _bloom;
@@ -60,7 +60,7 @@ namespace Opal.Graphics
     }
     
     /// <summary>
-    /// Called after the post-processing.
+    /// Called after the calls are post-processed.
     /// </summary>
     public event Action<SpriteBatch, GraphicsDevice, BaseRenderer2D>? OnPost
     {
@@ -69,13 +69,13 @@ namespace Opal.Graphics
     }
 
     /// <summary>
-    /// Creates a new <see cref="BatchLayer"/> with all parameters inputed.
+    /// Creates a new <see cref="ProcessedBatchLayer"/> with all parameters inputed.
     /// </summary>
     /// <param name="size"> The size which will be set to the internal <see cref="RenderTarget2D"/>.</param>
     /// <param name="clearColor"> The color which will be used to wipe the screen.</param>
     /// <param name="preciseScaling"> Whether precise pixel-scaling should be used.</param>
     /// <param name="finalPassEffect"> The effect which will be used when drawing the internal <see cref="RenderTarget2D"/>.</param>
-    public BatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect, GraphicsDevice graphicsDevice)
+    public ProcessedBatchLayer(Extent size, Color clearColor, bool preciseScaling, Effect? finalPassEffect, GraphicsDevice graphicsDevice)
     {
       _sizedTarget = new ProjectionScaling(size, clearColor, preciseScaling);
 
@@ -83,14 +83,16 @@ namespace Opal.Graphics
       _bloomFilter.Load(graphicsDevice, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
 
       _bloomFilter.BloomThreshold = 0.5f;
-      _bloomFilter.BloomStrengthMultiplier = 1.2f;
+      _bloomFilter.BloomStrengthMultiplier = 1f;
+
+      _bloomFilter.BloomPreset = BloomFilter.BloomPresets.Focussed;
     }
     
     /// <summary>
     /// Submits a <see cref="IRenderUnit"> to be drawn.
     /// </summary>
     /// <remarks>
-    /// Should be used within a <see cref="IProcess.Process(float)"/>, or the specialised <see cref="ICall.Submit(BatchLayer)"/>.
+    /// Should be used within a <see cref="IProcess.Process(float)"/>, or the specialised <see cref="ICall.Submit(ProcessedBatchLayer)"/>.
     /// Both of which are called in the exact same way, but split up for organizational purposes.
     /// </remarks>
     public void Submit(IRenderUnit call)
@@ -99,7 +101,7 @@ namespace Opal.Graphics
 
       _calls.Add(call);
     }
-    
+
     /// <summary>
     /// Draws, or more precisely flushes, the <see cref="IRenderUnit"/>.
     /// </summary>
@@ -110,6 +112,7 @@ namespace Opal.Graphics
       _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
 
       _bloom = _bloomFilter.Draw(_sizedTarget.Internal, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
+      Flush(spriteBatch, _postCalls);
       _onPost?.Invoke(spriteBatch, graphicsDevice, renderer);
     }
     

@@ -13,7 +13,7 @@ namespace Opal.Hierarchy
   {
     public Color Color { get; set; }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
 
@@ -43,7 +43,7 @@ namespace Opal.Hierarchy
         Matrix = Seperated ? null : Core.Token.Get<Camera2D>()?.GetTransform(),
       };
 
-      Core.Batch.Submit(call);
+      Core.ProcessedBatch.Submit(call);
     }
   }
 }

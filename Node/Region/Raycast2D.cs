@@ -74,7 +74,7 @@ namespace Opal.Hierarchy
       return IsColliding(out _, out _);
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       if (!Core.Prefs.General.ShowCollision || Shape == null)
         return;
@@ -105,7 +105,7 @@ namespace Opal.Hierarchy
         Matrix = Core.Token.Get<Camera2D>()?.GetTransform()
       };
 
-      Core.Batch.Submit(initial);
+      Core.ProcessedBatch.Submit(initial);
     }
   }
 }

@@ -106,7 +106,7 @@ namespace Opal.Hierarchy
       }
     }
 
-    public override void _Submit(BatchLayer layer)
+    public override void _Submit(ProcessedBatchLayer layer)
     {
       base._Submit(layer);
 
@@ -138,7 +138,7 @@ namespace Opal.Hierarchy
       call.Depth = Ordering.Global.Depth;
       call.Effect = Material.Global.Shader;
 
-      Core.Batch.Submit(call);
+      Core.ProcessedBatch.Submit(call);
     }
   }
 }
