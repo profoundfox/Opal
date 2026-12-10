@@ -37,115 +37,51 @@
           }
         }
       },
-      "MonoGame.Framework.DesktopGL/3.8.6.1": {
+      "MonoGame.Framework.Native/3.8.6.1": {
         "type": "package",
-        "dependencies": {
-          "MonoGame.Library.OpenAL": "1.24.3.4",
-          "MonoGame.Library.SDL": "2.32.10.2",
-          "NVorbis": "0.10.4"
-        },
         "compile": {
-          "lib/net8.0/MonoGame.Framework.dll": {
+          "lib/netstandard2.1/MonoGame.Framework.dll": {
             "related": ".xml"
           }
         },
         "runtime": {
-          "lib/net8.0/MonoGame.Framework.dll": {
+          "lib/netstandard2.1/MonoGame.Framework.dll": {
             "related": ".xml"
           }
-        },
-        "build": {
-          "build/MonoGame.Framework.DesktopGL.targets": {}
         }
       },
-      "MonoGame.Library.OpenAL/1.24.3.4": {
+      "MonoGame.Runtime.Linux.Vulkan/3.8.6.1": {
         "type": "package",
         "runtimeTargets": {
-          "runtimes/android-arm/native/libopenal.so": {
-            "assetType": "native",
-            "rid": "android-arm"
-          },
-          "runtimes/android-arm64/native/libopenal.so": {
-            "assetType": "native",
-            "rid": "android-arm64"
-          },
-          "runtimes/android-x64/native/libopenal.so": {
-            "assetType": "native",
-            "rid": "android-x64"
-          },
-          "runtimes/android-x86/native/libopenal.so": {
-            "assetType": "native",
-            "rid": "android-x86"
-          },
-          "runtimes/ios-arm64/native/libopenal.a": {
-            "assetType": "native",
-            "rid": "ios-arm64"
-          },
-          "runtimes/iossimulator-arm64/native/libopenal.a": {
-            "assetType": "native",
-            "rid": "iossimulator-arm64"
-          },
-          "runtimes/iossimulator-x64/native/libopenal.a": {
-            "assetType": "native",
-            "rid": "iossimulator-x64"
-          },
-          "runtimes/linux-arm64/native/libopenal.so": {
+          "runtimes/linux-arm64/native/libmgruntime.so": {
             "assetType": "native",
             "rid": "linux-arm64"
           },
-          "runtimes/linux-x64/native/libopenal.so": {
+          "runtimes/linux-x64/native/libmgruntime.so": {
             "assetType": "native",
             "rid": "linux-x64"
-          },
-          "runtimes/osx/native/libopenal.dylib": {
-            "assetType": "native",
-            "rid": "osx"
-          },
-          "runtimes/win-arm64/native/openal.dll": {
-            "assetType": "native",
-            "rid": "win-arm64"
-          },
-          "runtimes/win-x64/native/openal.dll": {
-            "assetType": "native",
-            "rid": "win-x64"
           }
         }
       },
-      "MonoGame.Library.SDL/2.32.10.2": {
+      "MonoGame.Runtime.Mac.Vulkan/3.8.6.1": {
         "type": "package",
         "runtimeTargets": {
-          "runtimes/linux-arm64/native/libSDL2-2.0.so.0": {
-            "assetType": "native",
-            "rid": "linux-arm64"
-          },
-          "runtimes/linux-x64/native/libSDL2-2.0.so.0": {
-            "assetType": "native",
-            "rid": "linux-x64"
-          },
-          "runtimes/osx/native/libSDL2-2.0.0.dylib": {
+          "runtimes/osx/native/libmgruntime.dylib": {
             "assetType": "native",
             "rid": "osx"
-          },
-          "runtimes/win-arm64/native/SDL2.dll": {
-            "assetType": "native",
-            "rid": "win-arm64"
-          },
-          "runtimes/win-x64/native/SDL2.dll": {
-            "assetType": "native",
-            "rid": "win-x64"
           }
         }
       },
-      "NVorbis/0.10.4": {
+      "MonoGame.Runtime.Windows.Vulkan/3.8.6.1": {
         "type": "package",
-        "compile": {
-          "lib/netstandard2.0/NVorbis.dll": {
-            "related": ".xml"
-          }
-        },
-        "runtime": {
-          "lib/netstandard2.0/NVorbis.dll": {
-            "related": ".xml"
+        "runtimeTargets": {
+          "runtimes/win-arm64/native/mgruntime.dll": {
+            "assetType": "native",
+            "rid": "win-arm64"
+          },
+          "runtimes/win-x64/native/mgruntime.dll": {
+            "assetType": "native",
+            "rid": "win-x64"
           }
         }
       }
@@ -175,88 +111,69 @@
         "runtimes/win-x86/native/cimgui.dll"
       ]
     },
-    "MonoGame.Framework.DesktopGL/3.8.6.1": {
-      "sha512": "jhwekPAUveWBg+qq1hMco0Hc/HKjm65ebEFJAa4BOWVhFEhmQABH0Pmza+/FcVa1PyKo0l0/GLJYPD5Ku+V63A==",
+    "MonoGame.Framework.Native/3.8.6.1": {
+      "sha512": "fHR1QObbJO7HxR2drafxYPSlWf8SK3IdIRWm8IBl0+w6iKOMleqQ4a0F5KhfOAFNEMoHhuW2qFmh2a1t80Jy7A==",
       "type": "package",
-      "path": "monogame.framework.desktopgl/3.8.6.1",
+      "path": "monogame.framework.native/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
-        "README-packages.md",
-        "build/MonoGame.Framework.DesktopGL.targets",
-        "lib/net8.0/MonoGame.Framework.dll",
-        "lib/net8.0/MonoGame.Framework.xml",
-        "monogame.framework.desktopgl.3.8.6.1.nupkg.sha512",
-        "monogame.framework.desktopgl.nuspec"
+        "lib/netstandard2.1/MonoGame.Framework.dll",
+        "lib/netstandard2.1/MonoGame.Framework.xml",
+        "monogame.framework.native.3.8.6.1.nupkg.sha512",
+        "monogame.framework.native.nuspec"
       ]
     },
-    "MonoGame.Library.OpenAL/1.24.3.4": {
-      "sha512": "/FhE0hblY9owGPvIHnMbH+6kXtjfl+/t3Cm776RQiZnGyxGy2Qd9pTAzclLuMO8pvtjiGLYkkRwjRciUA4XFyQ==",
+    "MonoGame.Runtime.Linux.Vulkan/3.8.6.1": {
+      "sha512": "pJfDo383ZiYynQ+IfIusNqjDnVvPZUJ09rT8TxD1Q6joftuA7zul7+BZfR/FP4DcLERsYZTJKinmfibDfgD/EA==",
       "type": "package",
-      "path": "monogame.library.openal/1.24.3.4",
+      "path": "monogame.runtime.linux.vulkan/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
-        "LICENSE",
-        "README.md",
-        "monogame.library.openal.1.24.3.4.nupkg.sha512",
-        "monogame.library.openal.nuspec",
-        "runtimes/android-arm/native/libopenal.so",
-        "runtimes/android-arm64/native/libopenal.so",
-        "runtimes/android-x64/native/libopenal.so",
-        "runtimes/android-x86/native/libopenal.so",
-        "runtimes/ios-arm64/native/libopenal.a",
-        "runtimes/iossimulator-arm64/native/libopenal.a",
-        "runtimes/iossimulator-x64/native/libopenal.a",
-        "runtimes/linux-arm64/native/libopenal.so",
-        "runtimes/linux-x64/native/libopenal.so",
-        "runtimes/osx/native/libopenal.dylib",
-        "runtimes/win-arm64/native/openal.dll",
-        "runtimes/win-x64/native/openal.dll"
+        "monogame.runtime.linux.vulkan.3.8.6.1.nupkg.sha512",
+        "monogame.runtime.linux.vulkan.nuspec",
+        "runtimes/linux-arm64/native/libmgruntime.so",
+        "runtimes/linux-x64/native/libmgruntime.so"
       ]
     },
-    "MonoGame.Library.SDL/2.32.10.2": {
-      "sha512": "mtnmWr50KgH2Ui9fPscHPMI3sXgb5NBRnPS7igi4ViJ23ROdP+MLi/j9CmLWX47KuXvI3Bp5BElCDVwRUlswgg==",
+    "MonoGame.Runtime.Mac.Vulkan/3.8.6.1": {
+      "sha512": "dN16RZ2zRMlvl0JF3r81g1E81KX7Rl6ekXCjWn5f9TAGy2B8N5UBeetZpkOjuGEpwpj/wk6e1NK9JypO9s1tAw==",
       "type": "package",
-      "path": "monogame.library.sdl/2.32.10.2",
+      "path": "monogame.runtime.mac.vulkan/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
         "Icon.png",
-        "LICENSE.txt",
-        "README.md",
-        "monogame.library.sdl.2.32.10.2.nupkg.sha512",
-        "monogame.library.sdl.nuspec",
-        "runtimes/linux-arm64/native/libSDL2-2.0.so.0",
-        "runtimes/linux-x64/native/libSDL2-2.0.so.0",
-        "runtimes/osx/native/libSDL2-2.0.0.dylib",
-        "runtimes/win-arm64/native/SDL2.dll",
-        "runtimes/win-x64/native/SDL2.dll"
+        "monogame.runtime.mac.vulkan.3.8.6.1.nupkg.sha512",
+        "monogame.runtime.mac.vulkan.nuspec",
+        "runtimes/osx/native/libmgruntime.dylib"
       ]
     },
-    "NVorbis/0.10.4": {
-      "sha512": "WYnil3DhQHzjCY0dM9I2B3r1vWip90AOuQd25KE4NrjPQBg0tBJFluRLm5YPnO5ZLDmwrfosY8jCQGQRmWI/Pg==",
+    "MonoGame.Runtime.Windows.Vulkan/3.8.6.1": {
+      "sha512": "prbc8TyY5A9M/880O7TTqaeL9qb9aVjzoq4HQbpaCbT35ffzCwlWEst8kV++L9WViXCTb0F8h4MplF/VD5e3Xw==",
       "type": "package",
-      "path": "nvorbis/0.10.4",
+      "path": "monogame.runtime.windows.vulkan/3.8.6.1",
       "files": [
         ".nupkg.metadata",
         ".signature.p7s",
-        "LICENSE",
-        "lib/net45/NVorbis.dll",
-        "lib/net45/NVorbis.xml",
-        "lib/netstandard2.0/NVorbis.dll",
-        "lib/netstandard2.0/NVorbis.xml",
-        "nvorbis.0.10.4.nupkg.sha512",
-        "nvorbis.nuspec"
+        "Icon.png",
+        "monogame.runtime.windows.vulkan.3.8.6.1.nupkg.sha512",
+        "monogame.runtime.windows.vulkan.nuspec",
+        "runtimes/win-arm64/native/mgruntime.dll",
+        "runtimes/win-x64/native/mgruntime.dll"
       ]
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
       "ImGui.NET >= 1.91.6.1",
-      "MonoGame.Framework.DesktopGL >= 3.8.6.1"
+      "MonoGame.Framework.Native >= 3.8.6.1",
+      "MonoGame.Runtime.Linux.Vulkan >= 3.8.6.1",
+      "MonoGame.Runtime.Mac.Vulkan >= 3.8.6.1",
+      "MonoGame.Runtime.Windows.Vulkan >= 3.8.6.1"
     ]
   },
   "packageFolders": {
@@ -309,8 +226,19 @@
             "target": "Package",
             "version": "[1.91.6.1, )"
           },
-          "MonoGame.Framework.DesktopGL": {
-            "suppressParent": "All",
+          "MonoGame.Framework.Native": {
+            "target": "Package",
+            "version": "[3.8.6.1, )"
+          },
+          "MonoGame.Runtime.Linux.Vulkan": {
+            "target": "Package",
+            "version": "[3.8.6.1, )"
+          },
+          "MonoGame.Runtime.Mac.Vulkan": {
+            "target": "Package",
+            "version": "[3.8.6.1, )"
+          },
+          "MonoGame.Runtime.Windows.Vulkan": {
             "target": "Package",
             "version": "[3.8.6.1, )"
           }

@@ -243,7 +243,7 @@ namespace Opal
 
             var assembly = typeof(Core).Assembly;
 
-            string resourceName = $"Opal.Compiled.Bloom.mgfxo";
+            string resourceName = $"Opal.Compiled.Bloom.mgfx";
 
             using (Stream? stream = assembly.GetManifestResourceStream(resourceName))
             {
@@ -436,7 +436,7 @@ namespace Opal
             BloomInverseResolution = new Vector2(1.0f / _width, 1.0f / _height);
             
             if (BloomUseLuminance) _bloomPassExtractLuminance.Apply(); 
-            else _bloomPassExtract.Apply();
+            _bloomPassExtract.Apply();
             _quadRenderer.RenderQuad(_graphicsDevice, Vector2.One * -1, Vector2.One);
             
             //Now downsample to the next lower mip texture

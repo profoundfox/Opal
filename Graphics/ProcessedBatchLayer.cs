@@ -111,14 +111,14 @@ namespace Opal.Graphics
       Flush(spriteBatch, _calls);
       _onDraw?.Invoke(spriteBatch, graphicsDevice, renderer);
 
-      _bloom = _bloomFilter.Draw(_sizedTarget.Internal, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
+      //_bloom = _bloomFilter.Draw(_sizedTarget.Internal, _sizedTarget.Size.Width, _sizedTarget.Size.Height);
       Flush(spriteBatch, _postCalls);
       _onPost?.Invoke(spriteBatch, graphicsDevice, renderer);
     }
     
     public void Post(SpriteBatch spriteBatch, GraphicsDevice graphicsDevice, BaseRenderer2D renderer)
     {
-      spriteBatch.Draw(_bloom, _sizedTarget.Destination, Color.White);
+      //spriteBatch.Draw(_bloom, _sizedTarget.Destination, Color.White);
     }
 
     /// <summary>
